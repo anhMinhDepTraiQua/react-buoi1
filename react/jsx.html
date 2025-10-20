@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Button component — JSX via CDN (Babel)</title>
+    <style>
+        .btn {
+            display: inline-block;
+            background: #f0f0f0;
+            border: none;
+            cursor: pointer;
+            transition: opacity 0.2s, background 0.2s;
+            color: inherit;
+            text-decoration: none;
+            padding: 10px 16px;
+            font-size: 14px;
+            line-height: 1;
+        }
+
+        .btn:hover { opacity: 0.8; }
+
+        .btn-primary {
+            background: #0b61d6;
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background: #0e7ef6;
+        }
+
+        .btn-rounded { border-radius: 20px; }
+
+        .btn-bordered {
+            border: 2px solid #cfcfcf;
+            background: transparent;
+        }
+        .btn-bordered:hover { background: #e6f2ff; }
+
+        .btn-s { padding: 6px 12px; font-size: 12px; }
+        .btn-m { padding: 10px 16px; font-size: 14px; }
+        .btn-l { padding: 14px 24px; font-size: 16px; }
+
+        body { font-family: Arial, sans-serif; padding: 32px; }
+        .demo { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script src="https://unpkg.com/react@17/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        const Button = ({
+            primary = false,
+            rounded = false,
+            bordered = false,
+            href,
+            size = 'm',
+            children,
+            ...rest
+        }) => {
+            const classes = [
+                'btn',
+                primary ? 'btn-primary' : '',
+                rounded ? 'btn-rounded' : '',
+                bordered ? 'btn-bordered' : '',
+                `btn-${size}`
+            ].filter(Boolean).join(' ');
+
+            const commonProps = Object.assign({ className: classes }, rest);
+
+            if (href) {
+                return (
+                    <a href={href} {...commonProps}>
+                        {children}
+                    </a>
+                );
+            }
+
+            return (
+                <button {...commonProps}>
+                    {children}
+                </button>
+            );
+        };
+
+        const App = () => {
+            return (
+                <div className="demo">
+                    <Button type="button">Normal Button</Button>
+                    <Button primary rounded bordered type="submit">Primary Rounded Bordered</Button>
+                    <Button rounded>Rounded Button</Button>
+                    <Button bordered>Bordered Button</Button>
+                    <Button href="https://google.com" target="_blank" rel="noopener noreferrer" primary>
+                        Visit Google
+                    </Button>
+                </div>
+            );
+        };
+
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>

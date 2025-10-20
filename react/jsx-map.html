@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Danh sách Tasks (React qua CDN)</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 24px;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            margin: 8px 0;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Danh sách công việc (Tasks)</h2>
+    <div id="root"></div>
+
+    <script src="https://unpkg.com/react@17/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+        const tasks = [
+            { id: 1, title: 'Rua bat', isCompleted: true },
+            { id: 2, title: 'quet nha', isCompleted: false },
+            { id: 3, title: 'xem TV', isCompleted: true },
+            { id: 4, title: 'hoc bai', isCompleted: false },
+            { id: 5, title: 'anh Dung dep trai cho e xin 10 diem', isCompleted: false }
+        ];
+
+        const App = () => {
+            return (
+                <ul>
+                    {tasks.map(task => (
+                        <li
+                            key={task.id}
+                            style={{
+                                textDecoration: task.isCompleted ? 'line-through' : 'none',
+                                color: task.isCompleted ? '#888' : 'inherit'
+                            }}
+                        >
+                            {task.title}
+                        </li>
+                    ))}
+                </ul>
+            );
+        };
+
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
